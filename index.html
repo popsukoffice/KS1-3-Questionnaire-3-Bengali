@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+    <title>EP Questionnaire 3 - Fully Translated</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy: #1b2d50; --teal: #2e8b7a; --teal-lt: #eaf4f2; --amber: #d97a2e; --amber-lt: #fdf1e6; --red: #c0392b; --border: #dde3ed; --bg: #f4f6fb; --fh: 'Playfair Display', Georgia, serif; --fb: 'DM Sans', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); font-family: var(--fb); color: var(--navy); font-size: 16px; line-height: 1.5; }
+        .fw { max-width: 800px; margin: 0 auto; padding: 16px; padding-bottom: 140px; }
+        .bn { font-family: 'Hind Siliguri', sans-serif; display: block; font-size: 14px; color: #333; margin-top: 4px; font-weight: 600; line-height: 1.4; background: #fff; padding: 4px 8px; border-radius: 4px; border-left: 3px solid var(--teal); }
+        .intro { background: linear-gradient(135deg,#2e8b7a,#246b5c); color: white; padding: 25px; border-radius: 12px; margin-bottom: 16px; position: relative; }
+        .intro h1 { font-family: var(--fh); font-size: 24px; margin-bottom: 8px; }
+        .btn-clear { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: 0.2s; }
+        .btn-clear:hover { background: var(--red); border-color: var(--red); }
+        .warn { background: #fff3cd; border-left: 4px solid #d97a2e; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; color: #856404; }
+        .card, .tsec, .obox { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+        .sh { margin: 30px 0 15px; border-top: 2px solid var(--border); padding-top: 20px; }
+        .sh h2 { font-family: var(--fh); font-size: 22px; color: var(--navy); }
+        .tttl { background: #f8fafc; padding: 12px 16px; font-weight: 700; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--teal); }
+        .tchdr { display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9; border-bottom: 1px solid var(--border); text-align: center; }
+        .tchdr span { padding: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .shdr { color: #166534; border-right: 1px solid var(--border); }
+        .dhdr { color: #991b1b; }
+        .tbody { display: grid; grid-template-columns: 1fr 1fr; }
+        .tcol { display: flex; flex-direction: column; }
+        .tcol.sc { border-right: 1px solid var(--border); }
+        .ti { display: flex; align-items: flex-start; gap: 10px; padding: 15px 12px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 14px; font-weight: 600; }
+        .ti input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--teal); }
+        .dex { display: none; padding: 15px; background: #fff8f6; border-top: 1px solid #f5cfc9; }
+        .dlbl { font-size: 11px; font-weight: 700; color: var(--red); display: block; margin-bottom: 5px; text-transform: uppercase; }
+        textarea, input[type=email], input[type=text], select { width: 100%; padding: 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 15px; margin-top: 5px; font-family: var(--fb); }
+        .tnotes { padding: 15px; background: #f0fdfa; border-radius: 0 0 12px 12px; border-top: 1px solid var(--border); }
+        .att-wrap { overflow-x: auto; margin: 10px 0; border-radius: 8px; border: 1px solid var(--border); }
+        .att-t { width: 100%; min-width: 750px; border-collapse: collapse; font-size: 13px; }
+        .att-t th { background: var(--navy); color: white; padding: 12px; font-weight: 600; }
+        .att-t td { padding: 12px; border-bottom: 1px solid var(--border); text-align: center; }
+        .btn-group { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 2px solid var(--border); z-index: 1000; max-width: 800px; margin: 0 auto; }
+        .btn { padding: 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        .btp { background: var(--teal); color: white; }
+        .btn-navy { background: var(--navy); color: white; }
+        #reportModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; padding: 20px; }
+        .report-inner { background: white; max-width: 700px; margin: 0 auto; height: 100%; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+        #reportText { flex-grow: 1; overflow-y: auto; padding: 30px; white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 13px; color: #333; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="fw">
+    <div class="intro">
+        <h1>Questionnaire 3 of 4 / প্রশ্নাবলী ৩ (মোট ৪টি)</h1>
+        <p><strong>Social-Emotional & Mental Health + Cognition & Learning</strong></p>
+        <p style="font-size: 14px; opacity: 0.9;">সামাজিক-আবেগীয় ও মানসিক স্বাস্থ্য + জ্ঞানীয় বিকাশ ও শিক্ষা</p>
+        <button class="btn-clear" onclick="clearForm()">🗑️ Clear Form / সব মুছে ফেলুন</button>
+    </div>
+
+    <div class="warn">
+        <strong>⚠️ Do Not Refresh / রিফ্রেশ করবেন না</strong>
+        <p>Progress auto-saves. Copy the report before closing. / আপনার তথ্য অটো-সেভ হচ্ছে। বন্ধ করার আগে রিপোর্টটি কপি করুন।</p>
+    </div>
+
+    <div class="card">
+        <label>Your Email Address / আপনার ইমেল ঠিকানা:</label>
+        <input type="email" id="parent_email" onchange="saveAll()">
+    </div>
+
+    <div class="sh"><h2>C. Social, Emotional & Mental Health / সামাজিক, আবেগীয় ও মানসিক স্বাস্থ্য</h2></div>
+    <div id="sem-sections"></div>
+
+    <div class="obox">
+        <h3 style="color:var(--amber)">Desired Outcomes — Social-Emotional / প্রত্যাশিত ফলাফল — সামাজিক-আবেগীয়</h3>
+        <div style="margin-top:20px">
+            <label>What emotional skills would you like your child to achieve? (After 12 months):
+                <span class="bn">আগামী ১২ মাসে আপনার সন্তানের আবেগীয় দক্ষতার ক্ষেত্রে আপনি কী অর্জন দেখতে চান?</span>
+            </label>
+            <textarea id="fi_o_sem_em" onchange="saveAll()"></textarea>
+        </div>
+        <div style="margin-top:20px">
+            <label>What social skills or relationship goals would you like them to achieve?:
+                <span class="bn">আগামী ১২ মাসে সামাজিক দক্ষতা বা সম্পর্কের ক্ষেত্রে আপনি কী অর্জন দেখতে চান?</span>
+            </label>
+            <textarea id="fi_o_sem_sc" onchange="saveAll()"></textarea>
+        </div>
+    </div>
+
+    <div class="sh"><h2>D. Cognition & Learning / জ্ঞানীয় বিকাশ ও শিক্ষা</h2></div>
+    <div class="card">
+        <label>Overall learning level / সামগ্রিক শিক্ষার স্তর:</label>
+        <select id="fi_ll" onchange="saveAll()">
+            <option value="">Select... / নির্বাচন করুন...</option>
+            <option value="Above Average">Above Average / গড়ের উপরে</option>
+            <option value="Average">Average / গড়</option>
+            <option value="Below Average">Below Average / গড়ের নিচে</option>
+            <option value="Significantly Below">Significantly Below / গড়ের অনেক নিচে</option>
+        </select>
+    </div>
+
+    <div class="sh"><h2>Subject Attainment / বিভিন্ন বিষয়ে দক্ষতা</h2></div>
+    <div class="tsec">
+        <div class="tttl">Academic levels based on school reports / স্কুল রিপোর্টের ভিত্তিতে শিক্ষার স্তর</div>
+        <div class="att-wrap">
+            <table class="att-t">
+                <thead>
+                    <tr>
+                        <th>Subject / বিষয়</th>
+                        <th>Greater Depth / উচ্চতর গভীরতা</th>
+                        <th>Expected / প্রত্যাশিত স্তর</th>
+                        <th>Towards / প্রত্যাশিত স্তরের পথে</th>
+                        <th>Below / প্রত্যাশিত স্তরের নিচে</th>
+                        <th>I think working at this Year level / আমি মনে করি সে এই বছরের স্তরে কাজ করছে</th>
+                    </tr>
+                </thead>
+                <tbody id="att-tbody"></tbody>
+            </table>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; padding:20px; background:#f8fafc">
+            <div><label style="font-size:12px; font-weight:600">Reading Age / পড়ার বয়স:</label><input type="text" id="fi_ra" onchange="saveAll()"></div>
+            <div><label style="font-size:12px; font-weight:600">Maths Age / অংকের বয়স:</label><input type="text" id="fi_ma" onchange="saveAll()"></div>
+        </div>
+    </div>
+
+    <div id="cog-sections"></div>
+
+    <div class="obox">
+        <h3 style="color:var(--amber)">Desired Outcomes — Learning / প্রত্যাশিত ফলাফল — শিক্ষা</h3>
+        <div style="margin-top:20px">
+            <label>At the end of 12 months of additional learning support, I would like my child to be able to be better at: (Outcome 1)
+                <span class="bn">১২ মাসের অতিরিক্ত লার্নিং সাপোর্টের পরে, আমি চাই আমার সন্তান এই বিষয়ে আরও ভালো হোক: (লক্ষ্য ১)</span>
+            </label>
+            <textarea id="fi_o_cog_ac1" onchange="saveAll()"></textarea>
+        </div>
+        <div style="margin-top:20px">
+            <label>At the end of 12 months of additional learning support, I would like my child to be able to be better at: (Outcome 2)
+                <span class="bn">১২ মাসের অতিরিক্ত লার্নিং সাপোর্টের পরে, আমি চাই আমার সন্তান এই বিষয়ে আরও ভালো হোক: (লক্ষ্য ২)</span>
+            </label>
+            <textarea id="fi_o_cog_ac2" onchange="saveAll()"></textarea>
+        </div>
+    </div>
+</div>
+
+<div class="btn-group">
+    <button class="btn btp" onclick="generateReport()">📋 Preview Report / রিপোর্ট দেখুন</button>
+    <button class="btn btn-navy" onclick="sendEmail()">📧 Send to EP / ইমেল করুন</button>
+</div>
+
+<div id="reportModal">
+    <div class="report-inner">
+        <div id="reportText"></div>
+        <div style="padding:15px; display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px solid #eee">
+            <button class="btn btp" onclick="copyReport()">Copy Text / কপি করুন</button>
+            <button class="btn" style="background:#666; color:white;" onclick="closeModal()">Close / বন্ধ করুন</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const SK='ep_q3_v8_full_bn'; 
+let D={};
+const gid=(i)=>document.getElementById(i);
+
+const BN_MAP = {
+    'Approaches new tasks with confidence':'নতুন কাজে আত্মবিশ্বাসের সাথে এগিয়ে যায়', 'Lacks confidence in own abilities':'নিজের দক্ষতার ওপর আত্মবিশ্বাসের অভাব',
+    'Copes with changes to routine without distress':'রুটিনে পরিবর্তন হলে বিচলিত না হয়ে মানিয়ে নেয়', 'Distressed or anxious with changes':'পরিবর্তন হলে বিচলিত বা চিন্তিত হয়ে পড়ে',
+    'Resilient (keeps trying after a mistake)':'সহনশীল (ভুল করার পরেও চেষ্টা চালিয়ে যায়)', 'Gives up easily when challenged':'চ্যালেঞ্জের মুখে পড়লে সহজেই হাল ছেড়ে দেয়',
+    'Self-regulates emotions effectively':'নিজের আবেগ সঠিকভাবে নিয়ন্ত্রণ করতে পারে', 'Difficulty calming down when frustrated':'হতাশ হলে শান্ত হতে সমস্যা হয়',
+    'Recognises and names own feelings':'নিজের অনুভূতি চিনতে পারে এবং নাম বলতে পারে', 'Cannot recognise or describe feelings':'অনুভূতি চিনতে বা বর্ণনা করতে পারে না',
+    'Communicates feelings clearly to adults':'বড়দের কাছে নিজের অনুভূতি পরিষ্কারভাবে জানায়', 'Bottles up or hides feelings':'নিজের অনুভূতি চেপে রাখে বা লুকিয়ে রাখে',
+    'Uses effective coping strategies (e.g. breathing)':'কার্যকরী কৌশল ব্যবহার করে (যেমন: নিঃশ্বাসের ব্যায়াম)', 'No strategy to manage emotions':'আবেগ সামলানোর কোনো কৌশল নেই',
+    'Handles correction or feedback calmly':'ভুল সংশোধন বা ফিডব্যাক শান্তভাবে গ্রহণ করে', 'Becomes distressed when corrected':'ভুল ধরিয়ে দিলে বিচলিত হয়ে পড়ে',
+    'Motivated and eager to learn':'শিখতে আগ্রহী এবং উৎসাহিত থাকে', 'Low motivation for learning tasks':'লেখাপড়ার কাজে আগ্রহ কম',
+    'Manages transitions between activities calmly':'এক কাজ থেকে অন্য কাজে সহজে যেতে পারে', 'Distressed during transitions':'কাজের পরিবর্তনের সময় বিচলিত হয়',
+    'Recognises and understands others feelings':'অন্যের অনুভূতি চিনতে পারে এবং বুঝতে পারে', 'Does not recognise others feelings':'অন্যের অনুভূতি বুঝতে পারে না',
+    'Shows empathy and concern for others':'অন্যের প্রতি সহমর্মিতা এবং চিন্তা প্রকাশ করে', 'Struggles to show empathy':'সহমর্মিতা দেখাতে সমস্যা হয়',
+    'Resolves social conflicts constructively':'সামাজিক ঝগড়া বা বিবাদ শান্তভাবে মেটায়', 'Cannot resolve conflicts with peers':'সহপাঠীদের সাথে ঝগড়া মেটাতে পারে না',
+    'Works cooperatively in group settings':'দলে বা গ্রুপে মিলেমিশে কাজ করে', 'Cannot cooperate in groups':'দলে মিলেমিশে কাজ করতে পারে না',
+    'Feels a sense of belonging at school':'স্কুলে সবার সাথে মিলেমিশে আছে অনুভব করে', 'Often feels isolated or left out':'প্রায়ই নিজেকে একা বা দলছুট অনুভব করে',
+    'Actively seeks social interaction':'অন্যের সাথে মেলামেশার সুযোগ খোঁজে', 'Avoids social interaction with others':'অন্যের সাথে মেলামেশা এড়িয়ে চলে',
+    'Responds appropriately to teasing or jokes':'ঠাট্টা বা তামাশায় সঠিকভাবে প্রতিক্রিয়া জানায়', 'Extreme distress with minor teasing':'সামান্য ঠাট্টা করলেও খুব বিচলিত হয়',
+    'Negotiates and compromises with friends':'বন্ধুদের সাথে সমঝোতা করতে পারে', 'Cannot compromise or share':'সমঝোতা করতে বা শেয়ার করতে পারে না',
+    'Takes turns naturally in conversations':'কথা বলার সময় নিজের পালার জন্য অপেক্ষা করে', 'Poor turn-taking in social play':'খেলার বা কথার মাঝে অপেক্ষা করতে পারে না',
+    'Reading — shows strong progress':'পড়ার ক্ষেত্রে ভালো উন্নতি দেখাচ্ছে', 'Reading — significant difficulties':'পড়ার ক্ষেত্রে ব্যাপক অসুবিধা রয়েছে',
+    'Writing — produces work independently':'নিজে নিজে লেখা সম্পন্ন করতে পারে', 'Writing — significant difficulties':'লেখার ক্ষেত্রে ব্যাপক অসুবিধা রয়েছে',
+    'Maths — shows strong understanding':'অংকের ক্ষেত্রে ভালো দক্ষতা রয়েছে', 'Maths — significant difficulties':'অংকের ক্ষেত্রে ব্যাপক অসুবিধা রয়েছে',
+    'Spelling — accurate and consistent':'বানান সঠিক এবং সামঞ্জস্যপূর্ণ', 'Spelling — poor or inconsistent':'বানান ভুল বা অসামঞ্জস্যপূর্ণ',
+    'Handwriting — legible and neat':'হাতের লেখা স্পষ্ট এবং পরিচ্ছন্ন', 'Handwriting — illegible or very slow':'অস্পষ্ট বা খুব ধীর গতির হাতের লেখা',
+    'Creative subjects — highly engaged':'সৃজনশীল বিষয়ে খুব আগ্রহী', 'Creative tasks — avoids or dislikes':'সৃজনশীল কাজ এড়িয়ে চলে বা অপছন্দ করে',
+    'Shows curiosity and asks questions':'কৌতূহল দেখায় এবং প্রশ্ন জিজ্ঞাসা করে', 'Not engaged or lacks curiosity':'কাজে মন দেয় না বা কৌতূহলের অভাব',
+    'Keeps trying when a task gets stuck':'কাজ কঠিন হলে চেষ্টা চালিয়ে যায়', 'Gives up immediately if stuck':'আটকে গেলে সাথে সাথে হাল ছেড়ে দেয়',
+    'Responds well to learning challenges':'শিক্ষামূলক চ্যালেঞ্জগুলো ভালোভাবে গ্রহণ করে', 'Avoids challenging or new tasks':'চ্যালেঞ্জিং বা নতুন কাজ এড়িয়ে চলে',
+    'Accepts feedback to improve work':'উন্নতির জন্য বড়দের পরামর্শ গ্রহণ করে', 'Upset by feedback or advice':'পরামর্শ বা ফিডব্যাক দিলে মন খারাপ করে',
+    'Bounces back quickly from mistakes':'ভুল থেকে দ্রুত শিক্ষা নিয়ে স্বাভাবিক হয়', 'Overwhelmed by making mistakes':'ভুল করলে মানসিকভাবে ভেঙে পড়ে',
+    'Starts tasks independently without help':'কারো সাহায্য ছাড়াই কাজ শুরু করতে পারে', 'Needs adult prompting to start tasks':'কাজ শুরু করতে বড়দের তাগাদা লাগে',
+    'Follows multi-step instructions reliably':'ধাপে ধাপে দেওয়া নির্দেশনা মেনে চলে', 'Needs instructions repeated often':'নির্দেশনা বারবার বলতে হয়',
+    'Organises own belongings and bag':'নিজের জিনিসপত্র এবং ব্যাগ গুছিয়ে রাখে', 'Loses belongings constantly':'প্রায়ই নিজের জিনিসপত্র হারিয়ে ফেলে',
+    'Sustains work without adult checking':'বড়দের চেক করা ছাড়াই কাজ চালিয়ে যায়', 'Needs constant checking and reassurance':'বারবার চেক করা বা আশ্বাসের প্রয়োজন হয়',
+    'Completes homework on time':'সময়মতো হোমワーク শেষ করে', 'Fails to complete or start homework':'হোমওয়ার্ক শুরু বা শেষ করতে পারে না',
+    'Stays focused on tasks for long periods':'দীর্ঘ সময় কাজে মনোযোগী থাকতে পারে', 'Cannot sustain focus on learning':'লেখাপড়ায় মনোযোগ ধরে রাখতে পারে না',
+    'Returns to task quickly after distraction':'মন অন্যদিকে গেলেও দ্রুত কাজে ফিরে আসে', 'Cannot return to task once distracted':'মন একবার সরে গেলে আর কাজে ফিরতে পারে না',
+    'Remembers and applies previous learning':'আগে যা শিখেছে তা মনে রাখতে ও ব্যবহার করতে পারে', 'Poor recall of previous lessons':'আগের পড়া মনে রাখতে খুব সমস্যা হয়',
+    'Adapts to changes in tasks calmly':'কাজের ধরনে পরিবর্তন হলে সহজে মানে', 'Distressed with changes in learning':'শেখার পদ্ধতিতে পরিবর্তন হলে বিচলিত হয়',
+    'Shows flexible thinking with ideas':'চিন্তা-ভাবনায় নমনীয়তা দেখায়', 'Rigid thinking (stuck on one way)':'একগুঁয়ে চিন্তা (একভাবেই করতে চায়)',
+    'Gets along well with classmates':'সহপাঠীদের সাথে ভালো সম্পর্ক বজায় রাখে', 'Frequent arguments with peers':'সহপাঠীদের সাথে প্রায়ই ঝগড়া হয়',
+    'Communicates appropriately with staff':'স্কুল স্টাফদের সাথে সঠিকভাবে কথা বলে', 'Over-relies on adult reassurance':'বড়দের আশ্বাসের ওপর অতিরিক্ত নির্ভর করে',
+    'Manages frustration during difficult tasks':'কঠিন কাজের সময় বিরক্তি সামলাতে পারে', 'Emotional outbursts during learning':'পড়ার সময় মেজাজ হারিয়ে ফেলে',
+    'Participates actively in group activities':'দলগত কাজে সক্রিয়ভাবে অংশ নেয়', 'Avoids or withdraws from group work':'দলগত কাজ এড়িয়ে চলে বা দূরে থাকে',
+    'Visual supports (charts/pictures) help':'ছবি বা চার্ট ব্যবহারে সুবিধা হয়', 'Visual supports are not effective':'ছবি বা চার্টে তেমন কাজ হয় না',
+    'Step-by-step instructions are helpful':'ধাপে ধাপে নির্দেশনা দিলে সুবিধা হয়', 'Too many instructions are confusing':'একসাথে অনেক নির্দেশ দিলে ঘাবড়ে যায়',
+    'Movement breaks help focus':'মাঝে মাঝে চলাফেরার বিরতি নিলে মনোযোগ বাড়ে', 'Long sitting periods make focus worse':'বেশিক্ষণ বসে থাকলে মনোযোগ নষ্ট হয়',
+    '1:1 adult support is very effective':'একান্তভাবে সাহায্য করলে খুব কার্যকর হয়', 'Group instruction is not effective':'সবার সাথে একসাথে শিখতে অসুবিধা হয়',
+    'Calm and quiet workspace helps':'শান্ত ও নিরিবিলি পরিবেশে ভালো কাজ করে', 'Busy or noisy environments hinder':'কোলাহলপূর্ণ পরিবেশে কাজ করতে সমস্যা হয়',
+    'Using technology (laptop/iPad) helps':'ল্যাপটপ বা ট্যাব ব্যবহার করলে সুবিধা হয়', 'Paper-only tasks are a barrier':'শুধু কাগজে কাজ করা একটি বাধা',
+    'Predictable routines are very helpful':'নির্দিষ্ট রুটিন মেনে চলা খুব কার্যকর', 'Unstructured time is very difficult':'এলোমেলো বা নিয়মহীন সময় কাটানো কঠিন'
+};
+
+const SEM_DATA = [
+    {id:'emo', t:'1. Emotional Well-being and Self-Regulation / আবেগীয় সুস্থতা ও আত্ম-নিয়ন্ত্রণ', ps:[
+        {id:'sem_e1', s:'Approaches new tasks with confidence', d:'Lacks confidence in own abilities'},
+        {id:'sem_e2', s:'Copes with changes to routine without distress', d:'Distressed or anxious with changes'},
+        {id:'sem_e3', s:'Resilient (keeps trying after a mistake)', d:'Gives up easily when challenged'},
+        {id:'sem_e4', s:'Self-regulates emotions effectively', d:'Difficulty calming down when frustrated'},
+        {id:'sem_e5', s:'Recognises and names own feelings', d:'Cannot recognise or describe feelings'},
+        {id:'sem_e6', s:'Communicates feelings clearly to adults', d:'Bottles up or hides feelings'},
+        {id:'sem_e7', s:'Uses effective coping strategies (e.g. breathing)', d:'No strategy to manage emotions'},
+        {id:'sem_e8', s:'Handles correction or feedback calmly', d:'Becomes distressed when corrected'},
+        {id:'sem_e9', s:'Motivated and eager to learn', d:'Low motivation for learning tasks'},
+        {id:'sem_e10', s:'Manages transitions between activities calmly', d:'Distressed during transitions'}
+    ], n:'n_sem_emo'},
+    {id:'soc', t:'2. Social Skills and Relationships with Others / সামাজিক দক্ষতা ও অন্যদের সাথে সম্পর্ক', ps:[
+        {id:'sem_s1', s:'Recognises and understands others feelings', d:'Does not recognise others feelings'},
+        {id:'sem_s2', s:'Shows empathy and concern for others', d:'Struggles to show empathy'},
+        {id:'sem_s3', s:'Resolves social conflicts constructively', d:'Cannot resolve conflicts with peers'},
+        {id:'sem_s4', s:'Works cooperatively in group settings', d:'Cannot cooperate in groups'},
+        {id:'sem_s5', s:'Feels a sense of belonging at school', d:'Often isolated or left out'},
+        {id:'sem_s6', s:'Actively seeks social interaction', d:'Avoids social interaction with others'},
+        {id:'sem_s7', s:'Responds appropriately to teasing or jokes', d:'Extreme distress with minor teasing'},
+        {id:'sem_s8', s:'Negotiates and compromises with friends', d:'Cannot compromise or share'},
+        {id:'sem_s9', s:'Takes turns naturally in conversations', d:'Poor turn-taking in social play'}
+    ], n:'n_sem_soc'}
+];
+
+const COG_DATA = [
+    {id:'subj', t:'1. Subject Performance and Academic Skills / বিভিন্ন বিষয়ের পারফরম্যান্স ও দক্ষতা', ps:[
+        {id:'cog_sub1', s:'Reading — shows strong progress', d:'Reading — significant difficulties'},
+        {id:'cog_sub2', s:'Writing — produces work independently', d:'Writing — significant difficulties'},
+        {id:'cog_sub3', s:'Maths — shows strong understanding', d:'Maths — significant difficulties'},
+        {id:'cog_sub4', s:'Spelling — accurate and consistent', d:'Spelling — poor or inconsistent'},
+        {id:'cog_sub5', s:'Handwriting — legible and neat', d:'Handwriting — illegible or very slow'},
+        {id:'cog_sub6', s:'Creative subjects — highly engaged', d:'Creative tasks — avoids or dislikes'}
+    ], n:'n_cog_subj'},
+    {id:'lb', t:'2. Learning Behaviours and Attitude / শেখার আচরণ ও দৃষ্টিভঙ্গি', ps:[
+        {id:'cog_lb1', s:'Shows curiosity and asks questions', d:'Not engaged or lacks curiosity'},
+        {id:'cog_lb2', s:'Keeps trying when a task gets stuck', d:'Gives up immediately if stuck'},
+        {id:'cog_lb3', s:'Responds well to learning challenges', d:'Avoids challenging or new tasks'},
+        {id:'cog_lb4', s:'Accepts feedback to improve work', d:'Upset by feedback or advice'},
+        {id:'cog_lb5', s:'Bounces back quickly from mistakes', d:'Overwhelmed by making mistakes'}
+    ], n:'n_cog_lb'},
+    {id:'indep', t:'3. Independence, Organisation and Self-Care / স্বনির্ভরতা, সংগঠন ও নিজের যত্ন', ps:[
+        {id:'cog_i1', s:'Starts tasks independently without help', d:'Needs adult prompting to start tasks'},
+        {id:'cog_i2', s:'Follows multi-step instructions reliably', d:'Needs instructions repeated often'},
+        {id:'cog_i3', s:'Organises own belongings and bag', d:'Loses belongings constantly'},
+        {id:'cog_i4', s:'Sustains work without adult checking', d:'Needs constant checking and reassurance'},
+        {id:'cog_i5', s:'Completes homework on time', d:'Fails to complete or start homework'}
+    ], n:'n_cog_indep'},
+    {id:'attn', t:'4. Attention, Memory and Mental Flexibility / মনোযোগ, স্মৃতি ও মানসিক নমনীয়তা', ps:[
+        {id:'cog_a1', s:'Stays focused on tasks for long periods', d:'Cannot sustain focus on learning'},
+        {id:'cog_a2', s:'Returns to task quickly after distraction', d:'Cannot return to task once distracted'},
+        {id:'cog_a3', s:'Remembers and applies previous learning', d:'Poor recall of previous lessons'},
+        {id:'cog_a4', s:'Adapts to changes in tasks calmly', d:'Distressed with changes in learning'},
+        {id:'cog_a5', s:'Shows flexible thinking with ideas', d:'Rigid thinking (stuck on one way)'}
+    ], n:'n_cog_attn'},
+    {id:'semhl', t:'5. Social and Emotional Impact During Learning / শেখার সময় সামাজিক ও আবেগীয় প্রভাব', ps:[
+        {id:'cog_se1', s:'Gets along well with classmates', d:'Frequent arguments with peers'},
+        {id:'cog_se2', s:'Communicates appropriately with staff', d:'Over-relies on adult reassurance'},
+        {id:'cog_se3', s:'Manages frustration during difficult tasks', d:'Emotional outbursts during learning'},
+        {id:'cog_se4', s:'Participates actively in group activities', d:'Avoids or withdraws from group work'}
+    ], n:'n_cog_semhl'},
+    {id:'strat', t:'6. Effective Support Strategies for Learning / শিক্ষার জন্য কার্যকর সহায়ক কৌশল', ps:[
+        {id:'cog_str1', s:'Visual supports (charts/pictures) help', d:'Visual supports are not effective'},
+        {id:'cog_str2', s:'Step-by-step instructions are helpful', d:'Too many instructions are confusing'},
+        {id:'cog_str3', s:'Movement breaks help focus', d:'Long sitting periods make focus worse'},
+        {id:'cog_str4', s:'1:1 adult support is very effective', d:'Group instruction is not effective'},
+        {id:'cog_str5', s:'Calm and quiet workspace helps', d:'Busy or noisy environments hinder'},
+        {id:'cog_str6', s:'Using technology (laptop/iPad) helps', d:'Paper-only tasks are a barrier'},
+        {id:'cog_str7', s:'Predictable routines are very helpful', d:'Unstructured time is very difficult'}
+    ], n:'n_cog_strat'}
+];
+
+function clearForm() {
+    if(confirm("Are you sure? / আপনি কি নিশ্চিত?")) { localStorage.removeItem(SK); window.location.reload(); }
+}
+
+function rS(data, cid) {
+    let h = '';
+    data.forEach(s => {
+        h += `<div class="tsec"><div class="tttl">${s.t}</div><div class="tchdr"><span class="shdr">✅ Strengths / শক্তি</span><span class="dhdr">⚠️ Difficulties / অসুবিধা</span></div><div class="tbody"><div class="tcol sc">`;
+        s.ps.forEach(p => h += `<label class="ti"><input type="checkbox" id="c_${p.id}_s" onchange="saveAll()">${p.s}<span class="bn">${BN_MAP[p.s]}</span></label>`);
+        h += `</div><div class="tcol">`;
+        s.ps.forEach(p => h += `<div><label class="ti"><input type="checkbox" id="c_${p.id}_d" onchange="toggleDX('${p.id}', this)">${p.d}<span class="bn">${BN_MAP[p.d]}</span></label><div class="dex" id="dx_${p.id}"><span class="dlbl">How does this affect them? / এটি তাদের কীভাবে প্রভাবিত করে?</span><textarea id="fi_${p.id}_imp" onchange="saveAll()"></textarea><span class="dlbl">What support helps? / কোন ধরনের সহায়তা কাজে দেয়?</span><textarea id="fi_${p.id}_sup" onchange="saveAll()"></textarea></div></div>`);
+        h += `</div></div><div class="tnotes"><label>Additional comments / অতিরিক্ত মন্তব্য:<br><span class="bn">এখানে অন্য কোনো তথ্য থাকলে লিখুন:</span></label><textarea id="fi_${s.n}" onchange="saveAll()"></textarea></div></div>`;
+    });
+    gid(cid).innerHTML = h;
+}
+
+function rT() {
+    const subjects = [
+        ['Reading','পড়া'], ['Writing','লেখা'], ['Maths','অংক'], ['Science','বিজ্ঞান'], 
+        ['Art/Music','শিল্প/সঙ্গীত'], ['History/Geography','ইতিহাস/ভূগোল'], ['PE/PSHCE','শারীরিক শিক্ষা/সমাজ বিজ্ঞান']
+    ];
+    let h = '';
+    subjects.forEach(s => {
+        let k = 'at_' + s[0].toLowerCase().replace(/[^a-z]/g,'');
+        h += `<tr><td>${s[0]}<br><span style="font-size:11px; color:#666">${s[1]}</span></td><td><input type="radio" name="${k}" value="Depth" onchange="saveAll()"></td><td><input type="radio" name="${k}" value="Age Expected" onchange="saveAll()"></td><td><input type="radio" name="${k}" value="Working Towards" onchange="saveAll()"></td><td><input type="radio" name="${k}" value="Below Expected" onchange="saveAll()"></td><td><input type="text" id="fi_${k}_y" onchange="saveAll()" style="width:100px; padding:4px;"></td></tr>`;
+    });
+    gid('att-tbody').innerHTML = h;
+}
+
+function toggleDX(id, el){ gid('dx_'+id).style.display = el.checked ? 'block' : 'none'; saveAll(); }
+function saveAll(){ document.querySelectorAll('input, textarea, select').forEach(e => { if(e.id) D[e.id] = e.type==='checkbox' ? e.checked : e.value; if(e.name && e.checked) D[e.name] = e.value; }); localStorage.setItem(SK, JSON.stringify(D)); }
+function loadAll(){ D = JSON.parse(localStorage.getItem(SK)||'{}'); Object.keys(D).forEach(k => { let e=gid(k); if(e){ if(e.type==='checkbox'){ e.checked=D[k]; if(k.endsWith('_d') && D[k]) gid('dx_'+k.replace('c_','').replace('_d','')).style.display='block'; } else e.value=D[k]; } let r=document.querySelector(`input[name="${k}"][value="${D[k]}"]`); if(r) r.checked=true; }); }
+
+function generateReport() {
+    let r = `EDUCATIONAL PSYCHOLOGIST ASSESSMENT - QUESTIONNAIRE 3\n========================================================\n\n`;
+    r += `Email: ${D.parent_email || 'Not provided'}\n\n`;
+    r += `SECTION C: SOCIAL, EMOTIONAL & MENTAL HEALTH\n--------------------------------------------------------\n`;
+    SEM_DATA.forEach(section => {
+        r += `\n[ ${section.t.split(' / ')[0].toUpperCase()} ]\n`;
+        section.ps.forEach(p => {
+            if(D['c_'+p.id+'_s']) r += `STRENGTH: ${p.s}\n`;
+            if(D['c_'+p.id+'_d']) { r += `DIFFICULTY: ${p.d}\n   Impact: ${D['fi_'+p.id+'_imp']||'N/A'}\n   Support: ${D['fi_'+p.id+'_sup']||'N/A'}\n`; }
+        });
+        if(D['fi_'+section.n]) r += `NOTES: ${D['fi_'+section.n]}\n`;
+    });
+    r += `\nOUTCOMES (SOCIAL-EMOTIONAL):\n- Emotional: ${D.fi_o_sem_em || 'None'}\n- Social: ${D.fi_o_sem_sc || 'None'}\n\n`;
+    r += `SECTION D: COGNITION & LEARNING\n--------------------------------------------------------\nOverall Level: ${D.fi_ll || 'Not selected'}\nReading Age: ${D.fi_ra || 'N/A'} | Maths Age: ${D.fi_ma || 'N/A'}\n\nSUBJECT ATTAINMENT:\n`;
+    ['Reading','Writing','Maths','Science','Art/Music','History/Geography','PE/PSHCE'].forEach(s => { let k = 'at_' + s.toLowerCase().replace(/[^a-z]/g,''); r += ` - ${s}: ${D[k]||'No data'} (Year: ${D['fi_'+k+'_y']||'-'})\n`; });
+    COG_DATA.forEach(section => {
+        r += `\n[ ${section.t.split(' / ')[0].toUpperCase()} ]\n`;
+        section.ps.forEach(p => {
+            if(D['c_'+p.id+'_s']) r += `STRENGTH: ${p.s}\n`;
+            if(D['c_'+p.id+'_d']) { r += `DIFFICULTY: ${p.d}\n   Impact: ${D['fi_'+p.id+'_imp']||'N/A'}\n   Support: ${D['fi_'+p.id+'_sup']||'N/A'}\n`; }
+        });
+        if(D['fi_'+section.n]) r += `NOTES: ${D['fi_'+section.n]}\n`;
+    });
+    r += `\nOUTCOMES (COGNITION & LEARNING):\nDesired Outcomes:\n1. ${D.fi_o_cog_ac1 || 'None'}\n2. ${D.fi_o_cog_ac2 || 'None'}\n`;
+    gid('reportText').textContent = r;
+    gid('reportModal').style.display = 'block';
+}
+
+function closeModal() { gid('reportModal').style.display = 'none'; }
+function copyReport() { navigator.clipboard.writeText(gid('reportText').textContent); alert('Copied!'); }
+function sendEmail() { generateReport(); window.location.href = `mailto:popsukoffice@gmail.com?subject=EP Questionnaire 3&body=${encodeURIComponent(gid('reportText').textContent)}`; }
+
+rT(); rS(SEM_DATA, 'sem-sections'); rS(COG_DATA, 'cog-sections'); loadAll();
+</script>
+</body>
+</html>
